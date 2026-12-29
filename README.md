@@ -1,5 +1,7 @@
 # Ordered rounding for the nearest-neighbor metric: another proof of Sheehy’s conjecture
 
+[Zenodo DOI](https://doi.org/10.5281/zenodo.25741795)
+
 **Independent preprint · 2026-12-29** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 Another proof of the known [Chu–Miller–Sheehy theorem](https://donsheehy.net/research/chu20exact.pdf#page=8) answering [Sheehy’s Problem 1](https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume05/issue03/15111/DagRep.5.3.41/DagRep.5.3.41.pdf#page=19). For any finite Euclidean site set and any two of its sites, the nearest-site arclength infimum equals the shortest walk cost with squared edge lengths divided by four. A two-choice rounding inequality preserves the order of offered sites, without an orthogonal lift or Kirszbraun extension. The equality of infima extends to arbitrary subsets of real inner product spaces.
