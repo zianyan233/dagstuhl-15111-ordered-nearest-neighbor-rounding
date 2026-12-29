@@ -1,0 +1,12 @@
+$ sh verify.sh
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Rounding.interp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rounding.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rounding.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rounding.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rounding.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rounding.subdivide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rounding.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rounding.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rounding.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

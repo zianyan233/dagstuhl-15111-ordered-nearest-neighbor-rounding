@@ -1,0 +1,265 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.65in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}[2]{\lVert #1-#2\rVert}
+\newcommand{\cost}{\operatorname{cost}}
+\title{Ordered rounding for the nearest-neighbor metric:\\
+another proof of Sheehy's conjecture}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give another proof of the theorem of Chu, Miller and Sheehy
+identifying nearest-neighbor path distance on the sites with a
+shortest-path metric with squared edge costs. At each time step we
+either keep a walk or append the offered site. A quadratic inequality
+with a moving test point makes these decisions compatible with a
+prescribed terminal site. In particular, for a finite site set one
+can round any rectifiable path without increasing cost, using a
+subsequence of its nearest sites in temporal order, even with ties
+resolved in advance. We prove the equality of infima for arbitrary
+subsets of real inner product spaces. Lean verifies the finite
+rounding inequality and the equality in a time-parametrized model.
+\end{abstract}
+
+\section{The question and the answer}
+
+Problem 1 in the open problems session of Dagstuhl Seminar 15111
+\cite[\S4, p.~59]{report}, posed by Don Sheehy, concerns a finite
+set $P\subset\R^d$. Write $N(x)=\inf_{a\in P}\D{x}{a}$, and put
+$w(a,b)=\D{a}{b}^2/4$. For $p,q\in P$ compare
+\[
+ d_N(p,q)=\inf_{\gamma:p\to q}\int_\gamma N\,ds,\qquad
+ d_S(p,q)=\inf_{p=v_0,\ldots,v_k=q}\sum_{i=1}^k w(v_{i-1},v_i).
+\]
+Curves may go anywhere in the ambient space; the finite walks use
+only sites. The constant walk is allowed. We use rectifiable curves
+with the usual arclength integral, and discuss infinite length below.
+
+\begin{theorem}[Equality of infima]\label{eq}
+For any subset $P$ of any real inner product space $E$ and all
+$p,q\in P$, one has $d_N(p,q)=d_S(p,q)$.
+\end{theorem}
+For finite Euclidean data this is the known affirmative answer
+\cite[Theorem 3.1]{cms}. Their edge weights and continuous costs are
+both four times ours. No assertion about endpoints outside $P$ is
+intended. In the infinite case the common value can be zero at
+distinct sites: subdivide a segment contained in $P$ into equal pieces.
+
+\paragraph{Comparison of proofs.}
+Cohen et al.\ \cite[\S3]{cohen} use breaking sequences for the
+lower estimate $d_N\ge d_S/3$. The exact proof of Chu, Miller and
+Sheehy \cite[\S3]{cms} sorts the sites by graph distance from the source,
+then uses square roots of successive differences in the unscaled
+distances as orthogonal increments. The sites land at corners of a
+box. A coordinate argument gives equality there, and Kirszbraun
+extension transfers the bound back along arbitrary curves. See
+also \cite[Ch.~3]{chu}.
+
+Here we start with an arbitrary ordered list of offers, not graph
+distances. An affine test point replaces the orthogonal lift;
+averaging the costs of just two available walks replaces the box
+estimate. We pass directly from a time partition to a walk, without
+an extension theorem. The equality alone supplies neither the
+choices nor the order constraint for a given partition. We make no
+claim of priority for the equality or for a proof technique.
+
+\section{An ordered inequality}
+
+Take $x_0=p,x_1,\ldots,x_m=q$ in $E$. For $0\le i<m$ give an
+offer $b_i\in E$ and a number $s_i>0$ with
+$\D{x_i}{x_{i+1}}\le s_i$. Put $r_i=\D{x_i}{b_i}$. Offers need
+not be nearest sites. The cost of a walk is the sum of $w$ over
+consecutive vertices.
+
+\begin{theorem}[Ordered rounding]\label{order}
+A walk from $p$ to $q$ using only a subsequence of
+$b_0,\ldots,b_{m-1}$ in order as its intermediate vertices has cost at most
+\begin{equation}\label{bound}
+                     \sum_{i=0}^{m-1}(r_i s_i+s_i^2/2).
+\end{equation}
+\end{theorem}
+To see why the next point of a walk need not be the next offer,
+consider many tiny steps near a bisector. A change of nearest site
+can cost a fixed amount. Instead of committing to a particular last
+site, we keep the following statement for a family of available
+walks at position $x$ and budget $C$:
+\begin{equation}\label{test}
+ \forall y\in E\quad \exists\text{ a walk ending at }a
+ \text{ of cost }c:\qquad c+w(a,y)\le C+\tfrac12\D{x}{y}^2.
+\end{equation}
+The witness can depend on $y$. The test point is not a required vertex.
+
+\begin{lemma}[One step]\label{step}
+Suppose \eqref{test} holds and the next family permits both keeping
+each walk and appending $b$ to it. If $s>0$, $\D{x}{x'}\le s$ and
+$r=\D{x}{b}$, then \eqref{test} holds at $x'$ with budget
+$C+rs+s^2/2$.
+\end{lemma}
+\begin{proof}
+Fix the new test $y$. Set $t=\D{x'}{y}$,
+$\lambda=r/(r+s)$ and $z=(1-\lambda)b+\lambda y$.
+Use the old test at $z$ to get $a,c$. At $y$ the two possible
+left sides are
+\[
+ A=c+w(a,y),\qquad B=c+w(a,b)+w(b,y).
+\]
+The inner product identity
+\[
+ \D{u}{z}^2=\lambda\D{u}{y}^2+(1-\lambda)\D{u}{b}^2
+                 -\lambda(1-\lambda)\D{b}{y}^2
+\]
+first at $u=a$ and then at $u=x$ yields
+\begin{align*}
+ \lambda A+(1-\lambda)B
+ &=c+w(a,z)+\tfrac{1-\lambda^2}{4}\D{b}{y}^2\\
+ &\le C+\tfrac{\lambda}{2}\D{x}{y}^2
+       +\tfrac{1-\lambda}{2}r^2+\tfrac{(1-\lambda)^2}{4}\D{b}{y}^2.
+\end{align*}
+All coefficients here are nonnegative. Use $\D{x}{y}\le t+s$
+and $\D{b}{y}\le t+s+r$. The excess over $C$ is at most
+\begin{align*}
+ &\tfrac{\lambda}{2}(t+s)^2+\tfrac{1-\lambda}{2}r^2+
+                    \tfrac{(1-\lambda)^2}{4}(t+s+r)^2\\
+ &\qquad=rs+\tfrac12s^2+\tfrac12t^2
+                    -\tfrac{1-\lambda^2}{4}(t-r-s)^2 .
+\end{align*}
+The identity follows on multiplying by $4(r+s)^2$ and expanding.
+The cheaper choice proves the assertion. This includes $r=0$,
+where the old test is $b$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{order}]
+At $p$ the trivial walk satisfies \eqref{test} with zero budget.
+Apply Lemma~\ref{step} once per offer. At $x_m$ test with $y=q$
+and append $q$; the error on the right is zero. In particular the
+proof gives a two-pass rule: starting from $y_m=q$ compute
+$y_i=(1-\lambda_i)b_i+\lambda_i y_{i+1}$ backwards, using
+$\lambda_i=r_i/(r_i+s_i)$. Then run forwards choosing the smaller
+of $A,B$ at $y_{i+1}$. Each chosen walk witnesses the next test,
+so no simultaneous choice for all tests is needed.
+\end{proof}
+
+\section{From partitions to paths}
+
+A slow piece is a $1$-Lipschitz curve $g:[a,b]\to E$, $a\le b$,
+charged $\int_a^b N(g(t))\,dt$. We allow finite concatenations and
+sum their charges. Their infimum equals $d_N$: arclength
+parametrization gives a slow piece with the original integral,
+and conversely the length on every subinterval of a slow piece
+is at most its duration. Thus its arclength measure is dominated by
+time measure, and integrating the nonnegative continuous weight
+cannot cost more in arclength. A curve on a closed interval extends
+constantly at both ends to a slow map on $\R$, as used in the code.
+
+\begin{proof}[Proof of Theorem~\ref{eq}]
+Concatenate slow pieces on a common time axis; the triangle
+inequality across a join preserves the Lipschitz bound. For positive
+total duration $L$, partition $[0,L]$ at times $t_i$ with successive
+differences $s_i>0$. Put $x_i=g(t_i)$ and offer any $b_i\in P$ with
+$r_i\le N(x_i)+s_i/2$. This uses only the definition of infimum.
+Since $N$ is $1$-Lipschitz by the triangle inequality, on the
+$i$th interval $N(g(t))\ge N(x_i)-s_i$. Thus
+\[
+ r_i s_i+s_i^2/2\le
+ \int_{t_i}^{t_{i+1}}N(g(t))\,dt+2s_i^2 .
+\]
+Theorem~\ref{order} produces a site walk of cost at most the
+charge plus $2L\max_i s_i$. Letting the mesh tend to zero proves
+$d_S\le d_N$. Zero duration forces $p=q$.
+
+Conversely, traverse a nonconstant edge from $u$ to $v$ at unit
+speed. With $D=\D{u}{v}$, the distance to $P$ at time $t$ is at
+most $\min(t,D-t)$, whose integral is $D^2/4$. Constant edges may
+be omitted. Concatenation and an infimum prove $d_N\le d_S$.
+\end{proof}
+
+\begin{corollary}\label{orderedpath}
+For finite $P$, fix a rectifiable curve from $p$ to $q$ and prescribe
+at each time any one nearest site, with no regularity assumption.
+There is a simple site path from $p$ to $q$ of cost at most the
+weighted arclength whose interior vertices are prescribed nearest
+sites at strictly increasing interior times.
+\end{corollary}
+\begin{proof}
+Pass to arclength, choosing one original time over each length value.
+Strictly increasing lengths give strictly increasing times. Use the
+prescribed offers at left endpoints of partitions of vanishing mesh.
+Erase loops from each resulting walk, retaining a subsequence of
+vertices. For $p\ne q$ the endpoints can be retained at their
+original times, since an initial return to $p$ or a final excursion
+from $q$ can just be removed. No interior vertex then uses time zero.
+Only finitely many simple vertex sequences exist. One occurs along
+a subsequence of meshes tending to zero, so its fixed cost is at
+most the integral. Any one occurrence gives the times; they need
+not be obtained as limits. For $p=q$ use the trivial walk.
+\end{proof}
+
+\paragraph{Infinite length convention.}
+Even allowing continuous curves of infinite length cannot lower the
+finite-site infimum, provided the nonnegative charge dominates the
+sum on disjoint subarcs and charges infinite length away from the
+sites infinitely. Indeed take a finite-charge curve on $[0,1]$.
+From the current site take the first subsequent hit of a different
+site, and the last visit to the current one before that hit. Stop
+on reaching $q$. These transitions exist by closedness and the final
+endpoint, and are finite in number by uniform continuity and positive
+minimum separation (the one-site case is trivial). The open part
+of each transition avoids $P$. Trim both ends slightly: the compact
+remainder is a positive distance from $P$, hence rectifiable. Join
+its ends to the two sites by segments. Each added cost is at most
+half the squared length by using the incident site alone. These costs
+tend to zero by continuity. Concatenating and taking the limit proves
+the claim. We do not use this convention for arbitrary infinite $P$.
+
+\section{Verification and scope}
+\texttt{Key.lean} uses Lean 4.36.0 and Mathlib.
+\texttt{Rounding.advance} proves Lemma~\ref{step} for predicates
+on last vertices and accumulated costs.
+\texttt{Mesh} and \texttt{Pick} store the newest offer at the head;
+\texttt{ordered} proves Theorem~\ref{order} including the terminal
+edge. No membership test is needed for that finite inequality.
+
+For the continuous argument \texttt{Walk} requires membership at
+every vertex. \texttt{Route} uses slow pieces and real interval
+integrals. \texttt{subdivide} bisects a piece $n$ times and permits
+the looser error $2(b-a)^2/(n+1)$; the sum of the two half-interval
+bounds fits the next bound since $1/(n+1)\le 2/(n+2)$.
+\texttt{round} allows any positive error over a finite concatenation.
+\texttt{segment} gives the reverse inequality per edge, and
+\texttt{Rounding.equality} proves equality of the two real infima
+for arbitrary $P$ and $p,q\in P$ in the slow model.
+The arclength identification, infinite-length observation,
+two-pass implementation description and Corollary~\ref{orderedpath}
+are paper arguments, not separate formal claims.
+
+\begin{thebibliography}{9}
+\bibitem{report}
+D. Sheehy, Problem 1, in O. Cheong, J. Erickson and M. Teillaud (eds.),
+Computational Geometry (Dagstuhl Seminar 15111),
+\emph{Dagstuhl Reports} \textbf{5}(3) (2015), 41--62, at 59.
+DOI: 10.4230/DagRep.5.3.41.
+\bibitem{cohen}
+M. B. Cohen, B. T. Fasy, G. L. Miller, A. Nayyeri,
+D. R. Sheehy and A. Velingker, Approximating nearest neighbor
+distances, \emph{WADS} (2015), 200--211. See also arXiv:1502.08048.
+\bibitem{cms}
+T. Chu, G. L. Miller and D. R. Sheehy, Exact computation of a
+manifold metric, via Lipschitz embeddings and shortest paths on a
+graph, \emph{SODA} (2020), 411--425.
+DOI: 10.1137/1.9781611975994.25. See also arXiv:1709.07797v4.
+\bibitem{chu}
+T. Chu, \emph{Machine Learning: Metrics and Embeddings},
+Ph.D. thesis, Carnegie Mellon University, CMU-CS-21-147, 2021.
+\end{thebibliography}
+\end{document}
